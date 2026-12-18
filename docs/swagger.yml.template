@@ -45,6 +45,7 @@ paths:
             <img src="../BASE_coll_param.png" />
           schema:
             type: string
+          example: repo - Specify a content provider
         - in: query
           name: vis_type
           required: false
@@ -113,6 +114,7 @@ paths:
           schema:
             type : string
           allowReserved: true
+          example: q_advanced - Enter your advanced search query
         - in: query
           name: sorting
           required: false
@@ -192,6 +194,7 @@ paths:
           schema:
             type: string
             format: date
+          example: to - Specify an end date for your search
         - in: query
           name: coll
           required: false
@@ -212,6 +215,7 @@ paths:
             Appendix 1. Collection-related queries.
           schema:
             type: string
+          example: coll - Specify a collection available within BASE
         - in: query
           name: min_descsize
           required: false
@@ -254,6 +258,7 @@ paths:
             full custom title will be displayed in the “More information” message and in the tooltip.
           schema:
             type: string
+          example: custom_title - Specify a custom title
         - in: query
           name: custom_clustering
           required: false
@@ -286,6 +291,7 @@ paths:
 
           schema:
             type: string
+          example: custom_clustering - Specify an annotation you would like to use for the clustering
         - in: query
           name: exclude_date_filters
           required: false
