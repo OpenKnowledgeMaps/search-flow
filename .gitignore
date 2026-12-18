@@ -4,4 +4,5 @@
 
 # Files
 /config_local.ini
-/docs/swagger-config.js
+/docs/swagger/swagger-config.js
+*Zone.Identifier
