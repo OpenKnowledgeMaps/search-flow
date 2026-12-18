@@ -19,8 +19,8 @@ info:
   version: dev
 
 servers:
-  - url: http://localhost
-    description: Internal server for testing
+  - url: /
+    description: Localhost
 
 paths:
   /search?type=get&service=base:
@@ -45,7 +45,7 @@ paths:
             <img src="../BASE_coll_param.png" />
           schema:
             type: string
-          example: repo - Specify a content provider
+            x-placeholder: repo - Specify a content provider
         - in: query
           name: vis_type
           required: false
@@ -79,6 +79,7 @@ paths:
 
           schema:
             type : string
+            x-placeholder: q - Enter your search query
           example: digital education
           allowReserved: true
         - in: query
@@ -113,8 +114,8 @@ paths:
 
           schema:
             type : string
+            x-placeholder: q_advanced - Enter your advanced search query
           allowReserved: true
-          example: q_advanced - Enter your advanced search query
         - in: query
           name: sorting
           required: false
@@ -186,7 +187,8 @@ paths:
           schema:
             type: string
             format: date
-            example: "1665-01-01"
+            x-placeholder: from - Specify a start date for your search
+          example: "1665-01-01"
         - in: query
           name: to
           required: false
@@ -194,7 +196,7 @@ paths:
           schema:
             type: string
             format: date
-          example: to - Specify an end date for your search
+            x-placeholder: to - Specify an end date for your search
         - in: query
           name: coll
           required: false
@@ -215,7 +217,7 @@ paths:
             Appendix 1. Collection-related queries.
           schema:
             type: string
-          example: coll - Specify a collection available within BASE
+            x-placeholder: coll - Specify a collection available within BASE
         - in: query
           name: min_descsize
           required: false
@@ -235,7 +237,8 @@ paths:
             If the parameter is not provided, it defaults to a value of `300`.
           schema:
             type: integer
-            example: 300
+            x-placeholder: min_descsize - Specify the minimum abstract length in characters
+          example: 300
         - in: query
           name: custom_title
           required: false
@@ -258,7 +261,7 @@ paths:
             full custom title will be displayed in the “More information” message and in the tooltip.
           schema:
             type: string
-          example: custom_title - Specify a custom title
+            x-placeholder: custom_title - Specify a custom title
         - in: query
           name: custom_clustering
           required: false
@@ -291,7 +294,7 @@ paths:
 
           schema:
             type: string
-          example: custom_clustering - Specify an annotation you would like to use for the clustering
+            x-placeholder: custom_clustering - Specify an annotation you would like to use for the clustering
         - in: query
           name: exclude_date_filters
           required: false
@@ -334,6 +337,7 @@ paths:
             **Warning:** If the parameter is empty the link can’t be generated.
           schema:
             type : string
+            x-placeholder: q - Enter your search query
           example: climate change
           allowReserved: true
         - in: query
@@ -344,7 +348,8 @@ paths:
           schema:
             type: string
             format: date
-            example: "1809-01-01"
+            x-placeholder: from - Specify a start date for your search
+          example: "1809-01-01"
         - in: query
           name: to
           required: false
@@ -352,6 +357,7 @@ paths:
           schema:
             type: string
             format: date
+            x-placeholder: to - Specify an end date for your search
         - in: query
           name: sorting
           required: false
@@ -411,6 +417,7 @@ paths:
             and display an error.
           schema:
             type: string
+            x-placeholder: project_id - Enter a valid project ID
         - in: query
           name: funder
           required: true
@@ -454,6 +461,7 @@ paths:
 
           schema:
             type: string
+            x-placeholder: funder - Enter a funder ID related to the project you entered above
       responses:
         '200':    # status code
           description: Redirecting to the waiting page
@@ -479,6 +487,7 @@ paths:
 
           schema:
             type: string
+            x-placeholder: orcid - Enter a valid ORCID
         - in: query
           name: limit
           required: false
@@ -495,6 +504,7 @@ paths:
           schema:
             type: integer
             default: 200
+            x-placeholder: limit - Set an upper limit for the number of documents included in a knowledge map
         - in: query
           name: academic_age_offset
           required: false
@@ -509,6 +519,7 @@ paths:
           schema:
             type: integer
             default: 0
+            x-placeholder: academic_age_offset - Define a value that will be added to the academic age metric
         - in: query
           name: enable_h_index
           required: false

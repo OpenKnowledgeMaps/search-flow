@@ -28,8 +28,8 @@ info:
   version: dev
 
 servers:
-  - url: http://localhost/
-    description: Internal server for testing
+  - url: /
+    description: Current server
 
 paths:
 
@@ -60,6 +60,7 @@ paths:
             <img src="../BASE_coll_param.png" />
           schema:
             type: string
+            x-placeholder: repo - Specify a content provider
         - in: query
           name: vis_type
           required: false
@@ -186,6 +187,7 @@ paths:
           schema:
             type: string
             format: date
+            x-placeholder: from - Specify a start date that will be preselected in the search box options
         - in: query
           name: to
           required: false
@@ -196,6 +198,7 @@ paths:
           schema:
             type: string
             format: date
+            x-placeholder: to - Specify an end date that will be preselected in the search box options
         - in: query
           name: show_time_range
           description: |
@@ -222,6 +225,7 @@ paths:
             [BASE Interface Guide](https://www.base-search.net/about/download/base_interface.pdf), Appendix 1. Collection-related queries.
           schema:
             type: string
+            x-placeholder: coll - Specify a collection available within BASE that will be preselected in the search box options
         - in: query
           name: show_coll
           description: |
@@ -294,8 +298,9 @@ paths:
             Experimental use of advanced queries involving Boolean operators such as `AND`, `OR`, and `NOT` 
             (described in the BASE Interface Guide, Appendix 1.5 Query Syntax) is possible. **However, this 
             functionality is still under development on our side, and may not always work as expected.**
-
-          type: string
+          schema:
+            type: string
+            x-placeholder: q_advanced - Specify the advanced search query that will be preconfigured in the search box options
           allowReserved: true
         - in: query
           name: show_q_advanced
@@ -391,6 +396,7 @@ paths:
           schema:
             type: string
             format: date
+            x-placeholder: from - Select a start date for your search in the format `YYYY-MM-DD`
         - in: query
           name: to
           required: false
@@ -399,6 +405,7 @@ paths:
           schema:
             type: string
             format: date
+            x-placeholder: to - Select an end date for your search in the format `YYYY-MM-DD`
         - in: query
           name: show_time_range
           description: |
@@ -596,6 +603,7 @@ paths:
           schema:
             type: string
             format: date
+            x-placeholder: from - Specify a start date that will be preselected in the search box options
         - in: query
           name: to
           required: false
@@ -606,6 +614,7 @@ paths:
           schema:
             type: string
             format: date
+            x-placeholder: to - Specify an end date that will be preselected in the search box options
         - in: query
           name: show_time_range
           description: |
@@ -622,7 +631,7 @@ paths:
           description: |
             _Parameter available for BASE only._
 
-            Specify a collection available within BASE  that will be preselected in the search box options.
+            Specify a collection available within BASE that will be preselected in the search box options.
 
             This parameter denotes a collection of content providers belonging to a geographic region, 
             e.g. `at` or `de`. For countries, please use a lower case two-letter code according to 
@@ -637,6 +646,7 @@ paths:
             [BASE Interface Guide](https://www.base-search.net/about/download/base_interface.pdf), Appendix 1. Collection-related queries.
           schema:
             type: string
+            x-placeholder: coll - Specify a collection available within BASE that will be preselected in the search box options
         - in: query
           name: show_coll
           description: |
@@ -713,8 +723,9 @@ paths:
             Experimental use of advanced queries involving Boolean operators such as `AND`, `OR`, and `NOT` 
             (described in the BASE Interface Guide, Appendix 1.5 Query Syntax) is possible. **However, this 
             functionality is still under development on our side, and may not always work as expected.**
-
-          type: string
+          schema:
+            type: string
+            x-placeholder: q_advanced - Specify the advanced search query that will be preconfigured in the search box options
           allowReserved: true
         - in: query
           name: show_q_advanced
@@ -752,6 +763,7 @@ paths:
           schema:
             type: integer
             default: 0
+            x-placeholder: academic_age_offset - Define a value that will be added to the _academic age_ metric
         - in: query
           name: enable_h_index
           required: false
