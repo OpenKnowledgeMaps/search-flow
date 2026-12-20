@@ -486,9 +486,15 @@ if ($has_sufficient_data) {
     var unique_id = "<?php echo $unique_id ?? '' ?>";
 
     if (typeof post_data !== "undefined" && post_data.orcid && service === 'orcid') {
-        $("#waiting-title").html(
-            `Your knowledge map for <span class="bold">researcher ${post_data.orcid}</span> is being created!`
-        );
+        $("#waiting-title")
+            .empty()
+            .append("Your knowledge map for ")
+            .append(
+                $("<span>")
+                    .addClass("bold")
+                    .text(`researcher ${post_data.orcid}`)
+            )
+            .append(" is being created!");
     } else {
         $("#waiting-title").html(search_flow_config.waiting_page_texts.waiting_title);
     }

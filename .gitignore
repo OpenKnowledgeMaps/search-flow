@@ -4,7 +4,5 @@
 
 # Files
 /config_local.ini
-/docs/swagger.yml
-/docs/swagger-searchbox.yml
-/docs/swagger/index.html
-/docs/swagger/searchbox-configurator.html
+/docs/swagger/swagger-config.js
+*Zone.Identifier

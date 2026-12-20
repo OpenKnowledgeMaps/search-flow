@@ -1,0 +1,66 @@
+ html {
+  box-sizing: border-box;
+  overflow: -moz-scrollbars-vertical;
+  overflow-y: scroll;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body{
+  margin: 0;
+  background: #fafafa;
+}
+
+/* Increase spacing between all parameter rows */
+.swagger-ui .parameters-container table.parameters tbody tr td {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ebebeb; /* Adds a subtle divider line */
+}
+
+/* Remove extra top padding on the very first parameter */
+.swagger-ui .parameters-container table.parameters tbody tr:first-child td {
+  padding-top: 10px;
+}
+
+/* Hide copy-to-clipboard links */
+.swagger-ui .opblock .opblock-summary .view-line-link.copy-to-clipboard {
+  display: none !important;
+}
+
+/* Add spacing only when the button is the first child */
+.swagger-ui .parameters .btn.json-schema-form-item-add:first-child {
+  margin-top: 10px;
+}
+
+/* Adjust spacing between bullet points */
+.swagger-ui .markdown ul li,
+.swagger-ui .renderedMarkdown ul li {
+  margin-bottom: 10px;
+}
+
+/* Remove extra margin on the last item */
+.swagger-ui .markdown ul li:last-child,
+.swagger-ui .renderedMarkdown ul li:last-child {
+  margin-bottom: 0;
+}
+
+/* Override Swagger UI's high-specificity global table cell padding */
+.swagger-ui .markdown table thead tr th,
+.swagger-ui .markdown table tbody tr td,
+.swagger-ui .renderedMarkdown table thead tr th,
+.swagger-ui .renderedMarkdown table tbody tr td {
+  padding: 4px 8px !important;
+  height: auto !important;
+}
+
+/* Ensure paragraphs inside cells don't add vertical height */
+.swagger-ui .markdown table td p,
+.swagger-ui .renderedMarkdown table td p {
+  margin: 0 !important;
+  line-height: 1.3 !important;
+}
