@@ -151,12 +151,16 @@ function executeSearchRequest(
   search_term,
   timeout,
   vis_page,
+  proof = {}
 ) {
   $.ajax({
     //todo: this returns success=true even if the database server is not reachable
     url: service_url,
     type: "POST",
-    data: post_data,
+    data: {
+        ...post_data,
+        ...proof
+    },
     dataType: "json",
     timeout: timeout,
   })

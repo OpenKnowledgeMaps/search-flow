@@ -4,6 +4,7 @@ include_once dirname(__FILE__) . '../../../php/get-params.php';
 include_once dirname(__FILE__) . '../../../conf/config.php';
 require_once __DIR__ . '/../../php/normalize-string.php';
 require_once __DIR__ . '/../../php/sanitize-string.php';
+require_once __DIR__ . '/../../php/proof-of-work.php';
 
 /**
  * Connect objects with configuration and get the
@@ -406,15 +407,52 @@ if ($has_sufficient_data) {
     $post_array["service"] = $service;
     $post_array["optradio"] = $service;
     $post_array["embed"] = $is_embed;
+    
+    $pow_config = $ini_array['proof_of_work'] ?? [];
+
+    $is_exempt = isProofOfWorkExempt($ini_array);
+    $search_pow_required = !$is_exempt;
+
+    $difficulty = (int) ($pow_config['difficulty'] ?? 14);
+
+    // Prevent accidental exemptions through configuration
+    if ($difficulty < 1 || $difficulty > 256) {
+        $difficulty = 14;
+    }
+
+    // Create challenge for all services
+    $search_pow = createSearchChallenge(
+        $service,
+        $is_exempt ? 0 : $difficulty,
+        (int) ($pow_config['expiration'] ?? 180)
+    );
+
+    // Bind exempt challenges to the original client IP
+    if ($is_exempt) {
+        $_SESSION['search_pow'][$search_pow['challenge']]['exempt_ip']
+            = $_SERVER['REMOTE_ADDR'];
+    }
+
+    session_write_close();
+
     $post_data = json_encode($post_array);
 }
 ?>
 
-<script src="<?php echo $searchflow_path ?>js/search.js?v=2025-11-21"></script>
+<script src="<?php echo $searchflow_path ?>js/search.js?v=2026-12-21"></script>
+<script src="<?php echo $searchflow_path ?>js/proof-of-work.js?v=2026-12-21"></script>
 <script>
     <?php if (isset($post_data)): ?>
         var post_data = <?php echo $post_data; ?>;
     <?php endif; ?>
+
+    var searchPow = <?php echo json_encode(
+        $search_pow ?? null
+    ); ?>;
+
+    var searchPowRequired = <?php echo json_encode(
+        $search_pow_required ?? false
+    ); ?>;
 </script>
 
 
@@ -583,25 +621,102 @@ if ($has_sufficient_data) {
     }
 
 
-    executeSearchRequest("<?php echo $headstart_path ?>server/services/" + script, post_data, service, search_term_short, search_term, timeout, vis_page);
-
     var check_fallback_interval = null;
-    var check_fallback_timeout =
-        window.setTimeout(function () {
-            check_fallback_interval = window.setInterval(fallbackCheck, 4000
-                , "<?php echo $headstart_path ?>server/services/getLastVersion.php?service=" + service + "&vis_id="
-                , unique_id
-                , vis_page
-                , service
-                , post_data);
-        }, 10000);
+var check_fallback_timeout = null;
+var progressbar_timeout = null;
 
-    const tick_interval = 1;
-    const tick_increment = 2;
+const tick_interval = 1;
+const tick_increment = 2;
 
+
+/**
+ * Solves the proof-of-work challenge, if required,
+ * and subsequently executes the search.
+ *
+ * Search-related timers are only started once the
+ * request has been sent to the server.
+ */
+async function startSearch() {
+    let proof = {};
+
+    // Initialise the progress bar
     $("#progressbar").progressbar();
     $("#progressbar").progressbar("value", 2);
 
-    var progressbar_timeout = window.setTimeout(tick_function, tick_interval * milliseconds_progressbar);
+    try {
+        if (searchPow === null) {
+            throw new Error("Missing search challenge.");
+        }
+
+        let nonce = "0";
+
+        if (searchPowRequired) {
+            $("#status").text("Preparing your search...");
+
+            nonce = await solveSearchChallenge(
+                searchPow.challenge,
+                searchPow.difficulty
+            );
+        } else {
+            console.debug("Proof of work not required.");
+        }
+
+        proof = {
+            pow_challenge: searchPow.challenge,
+            pow_nonce: nonce
+        };
+
+    } catch (error) {
+        console.error("Search challenge failed:", error);
+
+        $("#status").removeClass("animated-ellipsis");
+        $("#status").text(
+            "Could not initialise your search. Please try again."
+        );
+
+        return;
+    }
+
+    // Restore the standard waiting message
+    $("#status").html(
+        search_flow_config.waiting_page_texts.status_waiting
+    );
+
+    // Execute the search request
+    executeSearchRequest(
+        "<?php echo $headstart_path ?>server/services/" + script,
+        post_data,
+        service,
+        search_term_short,
+        search_term,
+        timeout,
+        vis_page,
+        proof
+    );
+
+    // Start fallback checks after 10 seconds
+    check_fallback_timeout = window.setTimeout(function () {
+        check_fallback_interval = window.setInterval(
+            fallbackCheck,
+            4000,
+            "<?php echo $headstart_path ?>server/services/getLastVersion.php?service="
+                + service + "&vis_id=",
+            unique_id,
+            vis_page,
+            service,
+            post_data
+        );
+    }, 10000);
+
+    // Start the progress bar timer
+    progressbar_timeout = window.setTimeout(
+        tick_function,
+        tick_interval * milliseconds_progressbar
+    );
+}
+
+
+// Start the search workflow
+startSearch();
 
 </script>
