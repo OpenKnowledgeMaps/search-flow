@@ -71,7 +71,7 @@ function initSwagger(yamlUrl) {
     let serversOverridden = false;
 
     const ui = SwaggerUIBundle({
-      url: yamlUrl,
+      url: yamlUrl + "?v=" + new Date().getTime(), // Cache busting
       dom_id: "#swagger-ui",
       deepLinking: true,
 
