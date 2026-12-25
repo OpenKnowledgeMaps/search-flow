@@ -621,7 +621,7 @@ if ($has_sufficient_data) {
     }
 
 
-    var check_fallback_interval = null;
+var check_fallback_interval = null;
 var check_fallback_timeout = null;
 var progressbar_timeout = null;
 
@@ -643,6 +643,13 @@ async function startSearch() {
     $("#progressbar").progressbar();
     $("#progressbar").progressbar("value", 2);
 
+    
+    // Start the progress bar timer
+    progressbar_timeout = window.setTimeout(
+        tick_function,
+        tick_interval * milliseconds_progressbar
+    );
+
     try {
         if (searchPow === null) {
             throw new Error("Missing search challenge.");
@@ -651,7 +658,9 @@ async function startSearch() {
         let nonce = "0";
 
         if (searchPowRequired) {
-            $("#status").text("Preparing your search...");
+            $("#status").html(
+                search_flow_config.waiting_page_texts.status_waiting
+            );
 
             nonce = await solveSearchChallenge(
                 searchPow.challenge,
@@ -669,18 +678,12 @@ async function startSearch() {
     } catch (error) {
         console.error("Search challenge failed:", error);
 
-        $("#status").removeClass("animated-ellipsis");
-        $("#status").text(
-            "Could not initialise your search. Please try again."
-        );
+        errorOccurred();
+
+        setErrorTexts(error_texts.pow_error, post_data, service);
 
         return;
     }
-
-    // Restore the standard waiting message
-    $("#status").html(
-        search_flow_config.waiting_page_texts.status_waiting
-    );
 
     // Execute the search request
     executeSearchRequest(
@@ -707,12 +710,6 @@ async function startSearch() {
             post_data
         );
     }, 10000);
-
-    // Start the progress bar timer
-    progressbar_timeout = window.setTimeout(
-        tick_function,
-        tick_interval * milliseconds_progressbar
-    );
 }
 
 

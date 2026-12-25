@@ -406,7 +406,16 @@ if (isset($search_flow_config_local)) {
                 , resolution_label: "Refresh this page"
                 , resolution_link: "javascript:location.reload()"
 
-            }
+            },
+            pow_error: {
+                title: "Browser verification failed"
+                , reason: 'We could not verify you are a human. We apologize for the inconvenience. Please <a id="fail-index" class="underline" href="index.php">try again</a> in a few minutes.'
+                , remedy: 'If the error persists, please let us know at <a class="underline" href="mailto:info@openknowledgemaps.org">info@openknowledgemaps.org</a>. We will investigate the issue further.'
+                , resolution_type: "link"
+                , resolution_label: "Try again"
+                , resolution_link: "index"
+
+            },
         }
         , vis_page_options: {
             //Fit visualization div to page
